@@ -1,9 +1,13 @@
 import { Route, Routes } from 'react-router-dom';
 
 import PublicLayout from '../layouts/PublicLayout.jsx';
+import DashboardLayout from '../layouts/DashboardLayout.jsx';
+import AdminLayout from '../layouts/AdminLayout.jsx';
 
 // Design showcase (entry point)
 import DesignShowcase from '../pages/showcase/DesignShowcase.jsx';
+import NavbarPreview from '../pages/showcase/NavbarPreview.jsx';
+import FooterPreview from '../pages/showcase/FooterPreview.jsx';
 
 // Public pages
 import Home from '../pages/public/Home.jsx';
@@ -53,6 +57,10 @@ function AppRoutes() {
       <Route path="/" element={<DesignShowcase />} />
       <Route path="/showcase/:section" element={<DesignShowcase />} />
 
+      {/* Shared layout component previews */}
+      <Route path="/navbar" element={<NavbarPreview />} />
+      <Route path="/footer" element={<FooterPreview />} />
+
       {/* Public website — Navbar + Footer wrapper */}
       <Route element={<PublicLayout />}>
         <Route path="/home" element={<Home />} />
@@ -71,29 +79,33 @@ function AppRoutes() {
       <Route path="/forgot-password" element={<ForgotPassword />} />
       <Route path="/reset-password" element={<ResetPassword />} />
 
-      {/* Member dashboard */}
-      <Route path="/dashboard" element={<DashboardHome />} />
-      <Route path="/dashboard/profile" element={<Profile />} />
-      <Route path="/dashboard/subscription" element={<MySubscription />} />
-      <Route path="/dashboard/payments" element={<MyPayments />} />
-      <Route path="/dashboard/attendance" element={<MyAttendance />} />
-      <Route path="/dashboard/qr-code" element={<MyQrCode />} />
-      <Route path="/dashboard/notifications" element={<Notifications />} />
-      <Route path="/dashboard/change-password" element={<ChangePassword />} />
+      {/* Member dashboard — Sidebar + Topbar wrapper */}
+      <Route element={<DashboardLayout />}>
+        <Route path="/dashboard" element={<DashboardHome />} />
+        <Route path="/dashboard/profile" element={<Profile />} />
+        <Route path="/dashboard/subscription" element={<MySubscription />} />
+        <Route path="/dashboard/payments" element={<MyPayments />} />
+        <Route path="/dashboard/attendance" element={<MyAttendance />} />
+        <Route path="/dashboard/qr-code" element={<MyQrCode />} />
+        <Route path="/dashboard/notifications" element={<Notifications />} />
+        <Route path="/dashboard/change-password" element={<ChangePassword />} />
+      </Route>
 
-      {/* Admin dashboard */}
-      <Route path="/admin" element={<AdminHome />} />
-      <Route path="/admin/members" element={<Members />} />
-      <Route path="/admin/trainers" element={<AdminTrainers />} />
-      <Route path="/admin/plans" element={<ManagePlans />} />
-      <Route path="/admin/subscriptions" element={<Subscriptions />} />
-      <Route path="/admin/payments" element={<Payments />} />
-      <Route path="/admin/invoices" element={<Invoices />} />
-      <Route path="/admin/attendance" element={<Attendance />} />
-      <Route path="/admin/scan" element={<ScanPage />} />
-      <Route path="/admin/messages" element={<Messages />} />
-      <Route path="/admin/reports" element={<Reports />} />
-      <Route path="/admin/settings" element={<Settings />} />
+      {/* Admin dashboard — Sidebar + Topbar wrapper */}
+      <Route element={<AdminLayout />}>
+        <Route path="/admin" element={<AdminHome />} />
+        <Route path="/admin/members" element={<Members />} />
+        <Route path="/admin/trainers" element={<AdminTrainers />} />
+        <Route path="/admin/plans" element={<ManagePlans />} />
+        <Route path="/admin/subscriptions" element={<Subscriptions />} />
+        <Route path="/admin/payments" element={<Payments />} />
+        <Route path="/admin/invoices" element={<Invoices />} />
+        <Route path="/admin/attendance" element={<Attendance />} />
+        <Route path="/admin/scan" element={<ScanPage />} />
+        <Route path="/admin/messages" element={<Messages />} />
+        <Route path="/admin/reports" element={<Reports />} />
+        <Route path="/admin/settings" element={<Settings />} />
+      </Route>
 
       {/* 404 */}
       <Route path="*" element={<NotFound />} />

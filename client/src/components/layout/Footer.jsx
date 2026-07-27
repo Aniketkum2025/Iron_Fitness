@@ -1,41 +1,13 @@
 import { Link } from 'react-router-dom';
 
 import Icon from '../common/Icon.jsx';
-
-const EXPLORE_LINKS = [
-  { to: '/home', label: 'Home' },
-  { to: '/about', label: 'About Us' },
-  { to: '/trainers', label: 'Our Trainers' },
-  { to: '/classes', label: 'Classes' },
-];
-
-const MEMBERSHIP_LINKS = [
-  { to: '/plans', label: 'Membership Plans' },
-  { to: '/gallery', label: 'Gallery' },
-  { to: '/contact', label: 'Contact Us' },
-  { to: '/register', label: 'Join Now' },
-];
-
-const ACCOUNT_LINKS = [
-  { to: '/login', label: 'Member Login' },
-  { to: '/dashboard', label: 'My Dashboard' },
-  { to: '/dashboard/qr-code', label: 'My QR Code' },
-  { to: '/forgot-password', label: 'Reset Password' },
-];
-
-const SOCIALS = [
-  { name: 'facebook', label: 'Facebook' },
-  { name: 'instagram', label: 'Instagram' },
-  { name: 'youtube', label: 'YouTube' },
-  { name: 'whatsapp', label: 'WhatsApp' },
-];
-
-const CONTACT_DETAILS = [
-  { icon: 'mapPin', text: 'Sector 62, Noida, Uttar Pradesh 201309' },
-  { icon: 'phone', text: '+91 98765 43210', href: 'tel:+919876543210' },
-  { icon: 'mail', text: 'info@ironfitness.com', href: 'mailto:info@ironfitness.com' },
-  { icon: 'clock', text: 'Mon–Sat: 5 AM–11 PM · Sun: 6 AM–10 PM' },
-];
+import {
+  footerAccount,
+  footerContact,
+  footerExplore,
+  footerMembership,
+  socialLinks,
+} from '../../data/data.js';
 
 /* Renders one column of internal links */
 function LinkColumn({ title, links }) {
@@ -85,7 +57,7 @@ function Footer() {
             </p>
 
             <div className="flex items-center gap-3 pt-1">
-              {SOCIALS.map((social) => (
+              {socialLinks.map((social) => (
                 <a
                   key={social.name}
                   href="#"
@@ -98,8 +70,8 @@ function Footer() {
             </div>
           </div>
 
-          <LinkColumn title="Explore" links={EXPLORE_LINKS} />
-          <LinkColumn title="Membership" links={MEMBERSHIP_LINKS} />
+          <LinkColumn title="Explore" links={footerExplore} />
+          <LinkColumn title="Membership" links={footerMembership} />
 
           {/* Contact */}
           <div>
@@ -108,7 +80,7 @@ function Footer() {
             </h3>
 
             <ul className="space-y-4 text-slate-400">
-              {CONTACT_DETAILS.map((detail) => (
+              {footerContact.map((detail) => (
                 <li key={detail.text} className="flex items-start gap-3">
                   <Icon name={detail.icon} className="mt-0.5 h-4 w-4 shrink-0 text-[#E02D00]" />
                   {detail.href ? (
@@ -128,7 +100,7 @@ function Footer() {
                 Members
               </h4>
               <ul className="grid grid-cols-2 gap-x-4 gap-y-2 text-sm text-slate-400 xl:grid-cols-1">
-                {ACCOUNT_LINKS.map((link) => (
+                {footerAccount.map((link) => (
                   <li key={link.to}>
                     <Link to={link.to} className="transition hover:text-white">
                       {link.label}

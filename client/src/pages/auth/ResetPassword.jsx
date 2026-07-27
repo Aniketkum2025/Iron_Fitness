@@ -5,6 +5,7 @@ import Icon from '../../components/common/Icon.jsx';
 import Input from '../../components/common/Input.jsx';
 import Button from '../../components/common/Button.jsx';
 import ErrorMessage from '../../components/common/ErrorMessage.jsx';
+import { passwordRules, passwordStrengthLevels } from '../../data/data.js';
 
 /* Password strength — 0 to 4, drives the meter below the field */
 function scorePassword(password) {
@@ -18,24 +19,6 @@ function scorePassword(password) {
 
   return score;
 }
-
-const STRENGTH = [
-  { label: 'Too short', bar: 'w-1/12 bg-slate-600', text: 'text-slate-500' },
-  { label: 'Weak', bar: 'w-1/4 bg-red-500', text: 'text-red-400' },
-  { label: 'Fair', bar: 'w-2/4 bg-amber-500', text: 'text-amber-400' },
-  { label: 'Good', bar: 'w-3/4 bg-[#E02D00]', text: 'text-[#E02D00]' },
-  { label: 'Strong', bar: 'w-full bg-emerald-500', text: 'text-emerald-400' },
-];
-
-const RULES = [
-  { id: 'length', label: 'At least 8 characters', test: (value) => value.length >= 8 },
-  {
-    id: 'case',
-    label: 'Upper and lowercase letters',
-    test: (value) => /[A-Z]/.test(value) && /[a-z]/.test(value),
-  },
-  { id: 'number', label: 'At least one number', test: (value) => /\d/.test(value) },
-];
 
 /* ------------------------------------------------------------------
    RESET PASSWORD PAGE
@@ -174,11 +157,11 @@ function ResetPassword() {
                     <div className="mt-3">
                       <div className="h-1 w-full overflow-hidden rounded-full bg-white/10">
                         <div
-                          className={`h-full rounded-full transition-all duration-500 ${STRENGTH[strength].bar}`}
+                          className={`h-full rounded-full transition-all duration-500 ${passwordStrengthLevels[strength].bar}`}
                         />
                       </div>
-                      <p className={`mt-1.5 text-xs font-semibold ${STRENGTH[strength].text}`}>
-                        {STRENGTH[strength].label} password
+                      <p className={`mt-1.5 text-xs font-semibold ${passwordStrengthLevels[strength].text}`}>
+                        {passwordStrengthLevels[strength].label} password
                       </p>
                     </div>
                   )}
@@ -199,7 +182,7 @@ function ResetPassword() {
 
                 {/* Live requirement checklist */}
                 <ul className="space-y-2 rounded-xl border border-white/10 bg-black/30 p-4">
-                  {RULES.map((rule) => {
+                  {passwordRules.map((rule) => {
                     const passed = rule.test(form.password);
                     return (
                       <li

@@ -2,13 +2,7 @@ import { Link, useLocation } from 'react-router-dom';
 
 import Icon from '../../components/common/Icon.jsx';
 import Button from '../../components/common/Button.jsx';
-
-const QUICK_LINKS = [
-  { to: '/home', icon: 'home', label: 'Home', desc: 'Back to the start' },
-  { to: '/plans', icon: 'crown', label: 'Plans', desc: 'Membership pricing' },
-  { to: '/trainers', icon: 'users', label: 'Trainers', desc: 'Meet the coaches' },
-  { to: '/contact', icon: 'mail', label: 'Contact', desc: 'Talk to the team' },
-];
+import { notFoundLinks } from '../../data/data.js';
 
 /* ------------------------------------------------------------------
    404 PAGE
@@ -95,7 +89,7 @@ function NotFound() {
           </p>
 
           <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {QUICK_LINKS.map((link) => (
+            {notFoundLinks.map((link) => (
               <Link
                 key={link.to}
                 to={link.to}

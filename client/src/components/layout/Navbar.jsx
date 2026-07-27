@@ -2,17 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link, NavLink } from 'react-router-dom';
 
 import Icon from '../common/Icon.jsx';
-
-// Every link points at a real page in src/pages/public/
-const NAV_LINKS = [
-  { to: '/home', label: 'Home', icon: 'home' },
-  { to: '/about', label: 'About', icon: 'info' },
-  { to: '/trainers', label: 'Trainers', icon: 'users' },
-  { to: '/classes', label: 'Classes', icon: 'dumbbell' },
-  { to: '/plans', label: 'Plans', icon: 'crown' },
-  { to: '/gallery', label: 'Gallery', icon: 'image' },
-  { to: '/contact', label: 'Contact', icon: 'mail' },
-];
+import { navLinks } from '../../data/data.js';
 
 function Navbar() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -58,7 +48,7 @@ function Navbar() {
 
         {/* Desktop navigation */}
         <nav className="hidden items-center gap-1 xl:flex">
-          {NAV_LINKS.map((link) => (
+          {navLinks.map((link) => (
             <NavLink
               key={link.to}
               to={link.to}
@@ -128,7 +118,7 @@ function Navbar() {
         }`}
       >
         <nav className="flex flex-col gap-1 px-5 py-5">
-          {NAV_LINKS.map((link) => (
+          {navLinks.map((link) => (
             <NavLink
               key={link.to}
               to={link.to}

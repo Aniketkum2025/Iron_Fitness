@@ -3,25 +3,7 @@ import { Link } from 'react-router-dom';
 
 import Icon from '../../components/common/Icon.jsx';
 import PlanCard from '../../components/cards/PlanCard.jsx';
-import { planFaqs, plans } from '../../data/data.js';
-
-const CYCLES = [
-  { id: 'monthly', label: 'Monthly', note: null },
-  { id: 'quarterly', label: 'Quarterly', note: 'Save 10%' },
-  { id: 'yearly', label: 'Yearly', note: 'Save 17%' },
-];
-
-// Rows for the comparison table — derived from what each plan includes.
-const COMPARISON = [
-  { label: 'Gym access', values: ['Off-peak', 'Unlimited', '24×7'] },
-  { label: 'Group classes', values: ['2 / week', 'Unlimited', 'Unlimited'] },
-  { label: 'Personal training', values: [false, '1 / week', '3 / week'] },
-  { label: 'Nutrition guidance', values: [false, true, 'Custom plan'] },
-  { label: 'Recovery & physio', values: [false, false, true] },
-  { label: 'Locker facility', values: [true, true, true] },
-  { label: 'Guest passes', values: [false, '1 / month', '4 / month'] },
-  { label: 'Freeze membership', values: [false, '30 days / yr', '30 days / yr'] },
-];
+import { billingCycles, planComparison, planFaqs, plans } from '../../data/data.js';
 
 /* ------------------------------------------------------------------
    Comparison table cell — renders a tick, a cross or a text value
@@ -143,7 +125,7 @@ function Plans() {
           {/* Billing cycle toggle */}
           <div className="flex justify-center">
             <div className="inline-flex flex-wrap justify-center gap-1 rounded-full border border-white/10 bg-white/5 p-1.5 backdrop-blur-sm">
-              {CYCLES.map((option) => {
+              {billingCycles.map((option) => {
                 const isActive = option.id === cycle;
                 return (
                   <button
@@ -246,7 +228,7 @@ function Plans() {
               </thead>
 
               <tbody className="divide-y divide-white/10">
-                {COMPARISON.map((row) => (
+                {planComparison.map((row) => (
                   <tr key={row.label} className="transition hover:bg-white/5">
                     <td className="px-6 py-4 text-sm text-slate-300">{row.label}</td>
                     {row.values.map((value, index) => (

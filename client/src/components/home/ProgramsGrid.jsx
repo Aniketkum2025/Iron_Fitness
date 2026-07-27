@@ -1,13 +1,7 @@
 import { Link } from 'react-router-dom';
 
 import Icon from '../common/Icon.jsx';
-import { classes, trainers } from '../../data/data.js';
-
-const INTENSITY_STYLES = {
-  Low: 'border-emerald-500/40 bg-emerald-500/10 text-emerald-400',
-  Medium: 'border-amber-500/40 bg-amber-500/10 text-amber-400',
-  High: 'border-[#E02D00]/50 bg-[#E02D00]/10 text-[#E02D00]',
-};
+import { classes, intensityStyles, trainers } from '../../data/data.js';
 
 const trainerName = (trainerId) =>
   trainers.find((trainer) => trainer.id === trainerId)?.name ?? 'Iron Fitness Coach';
@@ -60,7 +54,7 @@ function ProgramsGrid() {
 
                 <span
                   className={`absolute right-3 top-3 rounded-full border px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider backdrop-blur-sm ${
-                    INTENSITY_STYLES[item.intensity]
+                    intensityStyles[item.intensity]
                   }`}
                 >
                   {item.intensity}

@@ -10,14 +10,7 @@ import Testimonials from '../../components/home/Testimonials';
 import OurFacilitiesCard from '../../components/cards/OurFacilitiesCard';
 import ContactsCard from '../../components/cards/ContactsCard';
 import Icon from '../../components/common/Icon';
-import { Contacts, facilities, galleryImages } from '../../data/data';
-
-const ABOUT_HIGHLIGHTS = [
-  { icon: 'dumbbell', title: 'Modern Equipment', sub: 'Latest Machines' },
-  { icon: 'idCard', title: 'Expert Trainers', sub: 'Certified Coaches' },
-  { icon: 'clock', title: 'Open 24×7', sub: 'Flexible Timing' },
-  { icon: 'heartPulse', title: 'Healthy Lifestyle', sub: 'Nutrition Support' },
-];
+import { Contacts, facilities, galleryImages, homeAboutHighlights } from '../../data/data';
 
 /*
   Section sequence:
@@ -232,7 +225,7 @@ function Home() {
               </p>
 
               <div className="mt-8 grid gap-5 sm:grid-cols-2">
-                {ABOUT_HIGHLIGHTS.map((item) => (
+                {homeAboutHighlights.map((item) => (
                   <div key={item.title} className="flex items-center gap-3">
                     <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#E02D00]/15 text-[#E02D00]">
                       <Icon name={item.icon} className="h-6 w-6" />

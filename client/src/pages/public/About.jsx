@@ -2,73 +2,13 @@ import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 
 import Icon from '../../components/common/Icon.jsx';
-
-/* ------------------------------------------------------------------
-   PAGE CONTENT
------------------------------------------------------------------- */
-const PILLARS = [
-  {
-    icon: 'target',
-    title: 'Our Mission',
-    text: 'Make premium fitness accessible to every person in Noida — with honest pricing, certified coaching and equipment that actually performs.',
-  },
-  {
-    icon: 'eye',
-    title: 'Our Vision',
-    text: 'To become the region’s most trusted fitness community, where progress is measured in confidence and consistency — not just kilograms.',
-  },
-  {
-    icon: 'heart',
-    title: 'Our Values',
-    text: 'Discipline over shortcuts. Respect for every body type and every starting point. A clean, safe floor that members are proud to train on.',
-  },
-];
-
-const STATS = [
-  { value: 4500, suffix: '+', label: 'Active Members' },
-  { value: 25, suffix: '+', label: 'Expert Trainers' },
-  { value: 12, suffix: '', label: 'Years of Service' },
-  { value: 40, suffix: '+', label: 'Weekly Classes' },
-];
-
-const REASONS = [
-  { icon: 'dumbbell', title: 'Modern Equipment', text: 'Latest strength and cardio machines, serviced every month.' },
-  { icon: 'idCard', title: 'Certified Trainers', text: 'Every coach is nationally certified with 5+ years on the floor.' },
-  { icon: 'clock', title: 'Open 24×7', text: 'Train on your schedule — early mornings or late nights.' },
-  { icon: 'heartPulse', title: 'Nutrition Support', text: 'Personalised diet plans built around your goals and budget.' },
-  { icon: 'scan', title: 'QR Check-in', text: 'Scan once at reception — no registers, no queues.' },
-  { icon: 'shield', title: 'Safe & Hygienic', text: 'Sanitised floors, spotters on duty and a full first-aid station.' },
-];
-
-const TEAM = [
-  {
-    name: 'Rohit Sharma',
-    role: 'Founder & Head Coach',
-    img: 'https://images.unsplash.com/photo-1567013127542-490d757e51fc?w=600',
-  },
-  {
-    name: 'Ananya Verma',
-    role: 'Strength & Conditioning',
-    img: 'https://images.unsplash.com/photo-1594381898411-846e7d193883?w=600',
-  },
-  {
-    name: 'Kabir Malhotra',
-    role: 'Personal Training Lead',
-    img: 'https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?w=600',
-  },
-  {
-    name: 'Simran Kaur',
-    role: 'Yoga & Mobility',
-    img: 'https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?w=600',
-  },
-];
-
-const MILESTONES = [
-  { year: '2013', title: 'The First Floor', text: 'Iron Fitness opens in Sector 62 with 12 machines and 40 members.' },
-  { year: '2017', title: 'Studio Expansion', text: 'Dedicated yoga and functional-training studios added.' },
-  { year: '2021', title: 'Going Digital', text: 'QR check-in and online membership management rolled out.' },
-  { year: '2025', title: '4,500 Strong', text: 'Now one of Noida’s largest member communities across 3 floors.' },
-];
+import {
+  aboutMilestones,
+  aboutPillars,
+  aboutReasons,
+  aboutStats,
+  aboutTeam,
+} from '../../data/data.js';
 
 /* ------------------------------------------------------------------
    Count-up animation — starts when the stats strip scrolls into view
@@ -306,7 +246,7 @@ function About() {
           </div>
 
           <div className="grid gap-6 md:grid-cols-3">
-            {PILLARS.map((pillar) => (
+            {aboutPillars.map((pillar) => (
               <article
                 key={pillar.title}
                 className="group relative overflow-hidden rounded-2xl border border-white/10 bg-white/5 p-8 backdrop-blur-sm transition-all duration-500 hover:-translate-y-2 hover:border-[#E02D00]/60 hover:shadow-[0_0_40px_rgba(224,45,0,.25)]"
@@ -329,7 +269,7 @@ function About() {
       <section ref={statsRef} className="border-y border-white/10 bg-black py-14">
         <div className="mx-auto max-w-7xl px-6 lg:px-8">
           <div className="grid grid-cols-2 gap-10 lg:grid-cols-4">
-            {STATS.map((stat) => (
+            {aboutStats.map((stat) => (
               <StatItem key={stat.label} stat={stat} active={statsVisible} />
             ))}
           </div>
@@ -352,7 +292,7 @@ function About() {
           </div>
 
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {REASONS.map((reason) => (
+            {aboutReasons.map((reason) => (
               <article
                 key={reason.title}
                 className="group flex items-start gap-4 rounded-2xl border border-white/10 bg-white/5 p-6 backdrop-blur-sm transition-all duration-500 hover:-translate-y-1.5 hover:border-[#E02D00]/60"
@@ -396,7 +336,7 @@ function About() {
             <span className="absolute left-0 right-0 top-6 hidden h-px bg-gradient-to-r from-transparent via-[#E02D00]/50 to-transparent lg:block" />
 
             <div className="grid gap-8 lg:grid-cols-4">
-              {MILESTONES.map((milestone) => (
+              {aboutMilestones.map((milestone) => (
                 <div key={milestone.year} className="relative">
                   <div className="flex h-12 w-12 items-center justify-center rounded-full border border-[#E02D00]/60 bg-black text-sm font-black text-[#E02D00]">
                     <Icon name="flame" className="h-5 w-5" />
@@ -424,7 +364,7 @@ function About() {
           </div>
 
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {TEAM.map((member) => (
+            {aboutTeam.map((member) => (
               <article
                 key={member.name}
                 className="group relative h-[400px] overflow-hidden rounded-2xl border border-white/10 transition-all duration-500 hover:-translate-y-2 hover:border-[#E02D00]/60 hover:shadow-[0_0_40px_rgba(224,45,0,.28)]"

@@ -1,13 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 
 import Icon from '../common/Icon.jsx';
-
-const STATS = [
-  { icon: 'users', value: 4500, suffix: '+', label: 'Active Members' },
-  { icon: 'idCard', value: 25, suffix: '+', label: 'Expert Trainers' },
-  { icon: 'award', value: 12, suffix: '', label: 'Years of Service' },
-  { icon: 'calendarCheck', value: 40, suffix: '+', label: 'Weekly Classes' },
-];
+import { homeStats } from '../../data/data.js';
 
 /* Counts up from 0 once the strip scrolls into view */
 function useCountUp(target, active, duration = 1600) {
@@ -82,7 +76,7 @@ function StatsCounter() {
     <section ref={sectionRef} className="border-y border-white/10 bg-black py-14 lg:py-16">
       <div className="mx-auto max-w-7xl px-6 lg:px-8">
         <div className="grid grid-cols-2 gap-10 lg:grid-cols-4">
-          {STATS.map((stat) => (
+          {homeStats.map((stat) => (
             <StatItem key={stat.label} stat={stat} active={visible} />
           ))}
         </div>

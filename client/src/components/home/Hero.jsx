@@ -1,12 +1,7 @@
 import { Link } from 'react-router-dom';
 
 import Icon from '../common/Icon.jsx';
-
-const QUICK_FACTS = [
-  { icon: 'users', label: '4,500+ members' },
-  { icon: 'clock', label: 'Open 24×7' },
-  { icon: 'award', label: '12 years in Noida' },
-];
+import { heroQuickFacts } from '../../data/data.js';
 
 // Landing hero — first screen on Home.
 function Hero() {
@@ -71,7 +66,7 @@ function Hero() {
 
           {/* Quick facts */}
           <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-3">
-            {QUICK_FACTS.map((fact) => (
+            {heroQuickFacts.map((fact) => (
               <span
                 key={fact.label}
                 className="inline-flex items-center gap-2 text-sm font-medium text-slate-300"

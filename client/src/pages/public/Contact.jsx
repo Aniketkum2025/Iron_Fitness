@@ -6,17 +6,9 @@ import Input from '../../components/common/Input.jsx';
 import Button from '../../components/common/Button.jsx';
 import ErrorMessage from '../../components/common/ErrorMessage.jsx';
 import ContactsCard from '../../components/cards/ContactsCard.jsx';
-import { Contacts } from '../../data/data.js';
+import { Contacts, contactSubjects, openingHours } from '../../data/data.js';
 
-const SUBJECTS = [
-  'Membership enquiry',
-  'Personal training',
-  'Group classes',
-  'Corporate plans',
-  'Something else',
-];
-
-const EMPTY_FORM = { name: '', email: '', phone: '', subject: SUBJECTS[0], message: '' };
+const EMPTY_FORM = { name: '', email: '', phone: '', subject: contactSubjects[0], message: '' };
 
 /* ------------------------------------------------------------------
    CONTACT PAGE
@@ -204,7 +196,7 @@ function Contact() {
                         onChange={updateField('subject')}
                         className="w-full appearance-none rounded-xl border border-white/10 bg-white/5 py-3 pl-11 pr-10 text-sm text-white outline-none backdrop-blur-sm transition-all duration-300 hover:border-white/20 focus:border-[#E02D00]"
                       >
-                        {SUBJECTS.map((subject) => (
+                        {contactSubjects.map((subject) => (
                           <option key={subject} value={subject} className="bg-black text-white">
                             {subject}
                           </option>
@@ -334,11 +326,7 @@ function Contact() {
           </div>
 
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {[
-              { icon: 'clock', title: 'Monday – Friday', text: '5:00 AM – 11:00 PM' },
-              { icon: 'clock', title: 'Saturday', text: '5:00 AM – 11:00 PM' },
-              { icon: 'clock', title: 'Sunday', text: '6:00 AM – 10:00 PM' },
-            ].map((slot) => (
+            {openingHours.map((slot) => (
               <div
                 key={slot.title}
                 className="flex items-center gap-4 rounded-2xl border border-white/10 bg-white/5 p-6 backdrop-blur-sm transition-all duration-500 hover:-translate-y-1 hover:border-[#E02D00]/60"

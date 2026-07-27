@@ -3,14 +3,7 @@ import { Link } from 'react-router-dom';
 
 import Icon from '../../components/common/Icon.jsx';
 import TrainerCard from '../../components/cards/TrainerCard.jsx';
-import { specializations, trainers } from '../../data/data.js';
-
-const HIGHLIGHTS = [
-  { icon: 'users', value: '25+', label: 'Certified Coaches' },
-  { icon: 'trophy', value: '18k+', label: 'Sessions Delivered' },
-  { icon: 'sparkles', value: '4.8', label: 'Average Rating' },
-  { icon: 'clock', value: '5 AM–11 PM', label: 'Coaching Hours' },
-];
+import { specializations, trainerHighlights, trainers } from '../../data/data.js';
 
 function Trainers() {
   const [activeSpec, setActiveSpec] = useState('All');
@@ -87,7 +80,7 @@ function Trainers() {
       <section className="border-y border-white/10 bg-black py-10">
         <div className="mx-auto max-w-7xl px-6 lg:px-8">
           <div className="grid grid-cols-2 gap-8 lg:grid-cols-4">
-            {HIGHLIGHTS.map((item) => (
+            {trainerHighlights.map((item) => (
               <div key={item.label} className="flex items-center gap-4">
                 <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#E02D00]/15 text-[#E02D00]">
                   <Icon name={item.icon} className="h-6 w-6" />

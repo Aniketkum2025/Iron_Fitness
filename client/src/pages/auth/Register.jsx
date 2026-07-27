@@ -5,13 +5,7 @@ import Icon from '../../components/common/Icon.jsx';
 import Input from '../../components/common/Input.jsx';
 import Button from '../../components/common/Button.jsx';
 import ErrorMessage from '../../components/common/ErrorMessage.jsx';
-import { plans } from '../../data/data.js';
-
-const PERKS = [
-  'Free fitness assessment on your first visit',
-  'No joining fee and no lock-in contract',
-  'Cancel or upgrade your plan any time',
-];
+import { passwordStrengthLevels, plans, registerPerks } from '../../data/data.js';
 
 const EMPTY_FORM = {
   name: '',
@@ -34,14 +28,6 @@ function scorePassword(password) {
 
   return score;
 }
-
-const STRENGTH = [
-  { label: 'Too short', bar: 'w-1/12 bg-slate-600', text: 'text-slate-500' },
-  { label: 'Weak', bar: 'w-1/4 bg-red-500', text: 'text-red-400' },
-  { label: 'Fair', bar: 'w-2/4 bg-amber-500', text: 'text-amber-400' },
-  { label: 'Good', bar: 'w-3/4 bg-[#E02D00]', text: 'text-[#E02D00]' },
-  { label: 'Strong', bar: 'w-full bg-emerald-500', text: 'text-emerald-400' },
-];
 
 /* ------------------------------------------------------------------
    REGISTER PAGE
@@ -141,7 +127,7 @@ function Register() {
             </h2>
 
             <ul className="mt-8 space-y-4">
-              {PERKS.map((perk) => (
+              {registerPerks.map((perk) => (
                 <li key={perk} className="flex items-start gap-3 text-slate-300">
                   <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#E02D00]/20 text-[#E02D00]">
                     <Icon name="check" className="h-3 w-3" strokeWidth={2.5} />
@@ -292,11 +278,11 @@ function Register() {
                   <div className="mt-3">
                     <div className="h-1 w-full overflow-hidden rounded-full bg-white/10">
                       <div
-                        className={`h-full rounded-full transition-all duration-500 ${STRENGTH[strength].bar}`}
+                        className={`h-full rounded-full transition-all duration-500 ${passwordStrengthLevels[strength].bar}`}
                       />
                     </div>
-                    <p className={`mt-1.5 text-xs font-semibold ${STRENGTH[strength].text}`}>
-                      {STRENGTH[strength].label} password
+                    <p className={`mt-1.5 text-xs font-semibold ${passwordStrengthLevels[strength].text}`}>
+                      {passwordStrengthLevels[strength].label} password
                     </p>
                   </div>
                 )}

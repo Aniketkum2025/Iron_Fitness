@@ -5,12 +5,7 @@ import Icon from '../../components/common/Icon.jsx';
 import Input from '../../components/common/Input.jsx';
 import Button from '../../components/common/Button.jsx';
 import ErrorMessage from '../../components/common/ErrorMessage.jsx';
-
-const PERKS = [
-  'Track your membership and days remaining',
-  'Download invoices and payment history',
-  'Your personal QR code for gym check-in',
-];
+import { loginPerks } from '../../data/data.js';
 
 /* ------------------------------------------------------------------
    LOGIN PAGE
@@ -88,7 +83,7 @@ function Login() {
             </h2>
 
             <ul className="mt-8 space-y-4">
-              {PERKS.map((perk) => (
+              {loginPerks.map((perk) => (
                 <li key={perk} className="flex items-start gap-3 text-slate-300">
                   <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#E02D00]/20 text-[#E02D00]">
                     <Icon name="check" className="h-3 w-3" strokeWidth={2.5} />
